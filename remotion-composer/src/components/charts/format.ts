@@ -13,10 +13,13 @@ export const decimalsOf = (n: number): number => {
 };
 
 /** KPI counter at `progress` (0..1). Scale and digits come from the target, so they never jump. */
-export function formatKpiValue(target: number, progress: number): string {
+export function formatKpiValue(target: number, progress: number, compact = true): string {
   const decimals = decimalsOf(target);
   const factor = 10 ** decimals;
   const current = Math.round(target * progress * factor) / factor;
+  // compact=false keeps full digits with thousands separators (e.g. 10,700) —
+  // needed for currencies like KRW where "10.7K" reads wrong.
+  if (!compact) return current.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   if (target >= 1_000_000) return `${(current / 1_000_000).toFixed(1)}M`;
   if (target >= 1_000) return `${(current / 1_000).toFixed(1)}K`;
   return current.toFixed(decimals);

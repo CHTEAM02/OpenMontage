@@ -15,6 +15,7 @@ interface Metric {
   suffix?: string;
   change?: number; // percentage change, positive = up, negative = down
   icon?: string; // emoji or text glyph
+  compact?: boolean; // false = full digits with separators instead of K/M
 }
 
 type KPIAnimationStyle = "count-up" | "pop" | "cascade";
@@ -271,7 +272,7 @@ const KPICardContent: React.FC<KPICardContentProps> = ({
           config: { damping: 18, stiffness: 60 },
         });
 
-  const formattedValue = formatKpiValue(metric.value, countProgress);
+  const formattedValue = formatKpiValue(metric.value, countProgress, metric.compact !== false);
 
   // Change indicator animation
   const changeOpacity = interpolate(
