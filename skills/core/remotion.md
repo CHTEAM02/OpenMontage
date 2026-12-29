@@ -57,7 +57,7 @@ The Explainer composition supports the following cut types:
 | `bar_chart` | `chartData` [{label, value}], optional `title`, `chartAnimation` | Category comparisons, rankings |
 | `line_chart` | `chartSeries` [{label, data: [{x,y}]}], optional `title` | Trends, time series, growth |
 | `pie_chart` | `chartData` [{label, value}], optional `donut`, `centerLabel` | Proportions, breakdowns |
-| `kpi_grid` | `chartData` [{label, value, prefix, suffix, change, icon}] | Dashboards, traction metrics |
+| `kpi_grid` | `chartData` [{label, value, prefix, suffix, change, icon, compact}] | Dashboards, traction metrics |
 | `progress_bar` | `progress` (0-100), optional `progressSegments` | Journey viz, completion, stacked metrics |
 | `anime_scene` | `images` (1-4 paths), optional `animation`, `particles`, `particleColor`, `particleCount`, `particleIntensity`, `vignette`, `lightingFrom`, `lightingTo` | Anime/Ghibli-style scenes with multi-image crossfade, camera motion, particle overlays |
 
@@ -96,6 +96,8 @@ The goal is visual cohesion, not a mandatory dark theme.
 **3. KPI Grid data rules:**
 - `value` must be a small, human-readable number. The component auto-formats ≥1M→"XM", ≥1K→"XK".
   For "8.1 Billion" use `value: 8.1, suffix: " Billion"`. Never use raw huge numbers with a suffix.
+- `compact: false` shows full digits with separators (10,700) instead of K/M. Won amounts
+  (`suffix: "원"` or `prefix: "₩"`) do this by default; set `compact: true` to shorten them.
 - `change` must be a NUMBER (e.g., `3.2`), not a string (e.g., NOT `"+3.2%"`).
 
 **4. Comparison and Callout theming:**

@@ -621,8 +621,10 @@ const SceneRenderer: React.FC<{ cut: Cut; theme: ThemeConfig; captionSafeBottom?
     );
   }
   if (cut.type === "stat_card" && cut.stat) {
+    // Background media is darkened, so the subtitle keeps StatCard's white default there.
+    const hasMedia = Boolean(cut.backgroundImage || cut.backgroundVideo);
     return maybeWrapWithBg(
-      <StatCard stat={cut.stat} subtitle={cut.subtitle} accentColor={accent} backgroundColor={bgColor} color={textColor} />
+      <StatCard stat={cut.stat} subtitle={cut.subtitle} accentColor={accent} backgroundColor={bgColor} color={hasMedia ? cut.color : textColor} />
     );
   }
   if (cut.type === "callout" && cut.text) {
@@ -874,8 +876,10 @@ export const Explainer: React.FC<ExplainerProps> = (props) => {
   // Resolve theme from props — playbook name, theme name, or custom themeConfig
   const theme = resolveTheme(props as Record<string, unknown>);
 
+  // keep-all stops Korean words from splitting across lines; overflow-wrap still breaks
+  // text without spaces (Chinese, Japanese, URLs) that would otherwise leave the frame.
   return (
-    <AbsoluteFill style={{ background: theme.backgroundColor, fontFamily: theme.headingFont || fontFamily, wordBreak: "keep-all" }}>
+    <AbsoluteFill style={{ background: theme.backgroundColor, fontFamily: theme.headingFont || fontFamily, wordBreak: "keep-all", overflowWrap: "anywhere" }}>
       {/* Layer 0: Animated gradient background — driven by theme */}
       <AnimatedBackground theme={theme} />
 

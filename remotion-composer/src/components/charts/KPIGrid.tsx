@@ -6,7 +6,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { kpiGridLayout } from "./kpiLayout";
-import { formatKpiValue } from "./format";
+import { fitKpiFontSize, formatKpiValue, usesCompactKpi } from "./format";
 
 interface Metric {
   label: string;
@@ -15,7 +15,7 @@ interface Metric {
   suffix?: string;
   change?: number; // percentage change, positive = up, negative = down
   icon?: string; // emoji or text glyph
-  compact?: boolean; // false = full digits with separators instead of K/M
+  compact?: boolean; // false = full digits with separators instead of K/M; won amounts default to false
 }
 
 type KPIAnimationStyle = "count-up" | "pop" | "cascade";
@@ -170,6 +170,7 @@ export const KPIGrid: React.FC<KPIGridProps> = ({
             >
               <KPICardContent
                 metric={metric}
+                maxValueWidth={cardWidth - 48}
                 accentColor={accentColor}
                 textColor={textColor}
                 fontFamily={fontFamily}
@@ -216,6 +217,7 @@ export const KPIGrid: React.FC<KPIGridProps> = ({
           >
             <KPICardContent
               metric={metric}
+              maxValueWidth={cardWidth - 48}
               accentColor={accentColor}
               textColor={textColor}
               fontFamily={fontFamily}
@@ -235,6 +237,7 @@ export const KPIGrid: React.FC<KPIGridProps> = ({
 
 interface KPICardContentProps {
   metric: Metric;
+  maxValueWidth: number;
   accentColor: string;
   textColor: string;
   fontFamily: string;
@@ -248,6 +251,7 @@ interface KPICardContentProps {
 
 const KPICardContent: React.FC<KPICardContentProps> = ({
   metric,
+  maxValueWidth,
   accentColor,
   textColor,
   fontFamily,
@@ -272,7 +276,11 @@ const KPICardContent: React.FC<KPICardContentProps> = ({
           config: { damping: 18, stiffness: 60 },
         });
 
-  const formattedValue = formatKpiValue(metric.value, countProgress, metric.compact !== false);
+  const compact = usesCompactKpi(metric);
+  const formattedValue = formatKpiValue(metric.value, countProgress, compact);
+  // Full digits can be wider than the card. Size from the final text so it never jumps.
+  const finalText = `${metric.prefix || ""}${formatKpiValue(metric.value, 1, compact)}${metric.suffix || ""}`;
+  const valueFontSize = compact ? 56 : fitKpiFontSize(finalText, maxValueWidth, 56);
 
   // Change indicator animation
   const changeOpacity = interpolate(
@@ -299,7 +307,8 @@ const KPICardContent: React.FC<KPICardContentProps> = ({
       {/* Value */}
       <div
         style={{
-          fontSize: 56,
+          fontSize: valueFontSize,
+          whiteSpace: compact ? undefined : "nowrap",
           fontWeight: 800,
           color: accentColor,
           fontFamily,
