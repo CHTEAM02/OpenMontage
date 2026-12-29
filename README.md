@@ -550,6 +550,7 @@ Each tool declares which Layer 3 skills it relies on. The agent reads Layer 1 to
 | **Kling Official TTS** | Cloud API | Official Kling narration when a `voice_id` is known |
 | **OpenAI TTS** | Cloud API | Fast, affordable |
 | **Piper** | Local | Completely free, offline |
+| **Supertonic 3** | Local | Free, offline, 31 languages including Korean; commercial use allowed with an AI-narration disclosure |
 | **Azure Speech** | Cloud API | Fast multilingual speech services |
 | **DashScope / Doubao / Fish Audio** | Cloud API | Additional multilingual and expressive voice options |
 
