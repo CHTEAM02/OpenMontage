@@ -1415,6 +1415,49 @@ piper --download-dir ~/.piper/models --model en_US-lessac-medium
 
 **Quality:** Good for drafts, internal videos, and budget projects. For client-facing narration, use ElevenLabs or Google TTS.
 
+**Licensing:** Each Piper voice has its own license. Check the voice's model card before using it in a monetized video; voices trained on the Korean KSS dataset, for example, are non-commercial (CC BY-NC-SA 4.0). For Korean, use `supertonic_tts` instead.
+
+---
+
+### Supertonic 3 — Offline Korean and Multilingual Text-to-Speech
+
+> **Free, offline narration in 31 languages, with a license that allows monetized videos.** No API key or account.
+
+**Tool:** `supertonic_tts`
+**Runtime:** CPU (no GPU needed)
+**Env var:** None
+
+#### Setup
+
+```bash
+pip install supertonic
+```
+
+The first run downloads about 400 MB of model files from Hugging Face to `~/.cache/supertonic3`. If a firewall blocks `*.xethub.hf.co`, set `HF_HUB_DISABLE_XET=1` for that run.
+
+#### Usage
+
+```python
+from tools.tool_registry import registry
+
+registry.discover()
+registry._tools["tts_selector"].execute({
+    "preferred_tool": "supertonic_tts",  # exact tool: never falls back to another voice
+    "text": "오늘은 제헌절입니다.",
+    "voice": "F5",                       # F1-F5 female, M1-M5 male
+    "output_path": "projects/my-video/assets/audio/seg_001.wav",
+})
+```
+
+#### License
+
+| Part | License | Source |
+|------|---------|--------|
+| Code (`supertonic` package) | MIT | [LICENSE](https://github.com/supertone-inc/supertonic-py/blob/main/LICENSE) |
+| Model and built-in voices | BigScience Open RAIL-M | [LICENSE](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE) |
+
+The model license is royalty-free, does not exclude commercial use, and claims no rights in the generated audio. Its use restrictions still apply. The one that affects ordinary videos is Attachment A (e): say clearly that the narration is machine generated, for example in the video description. It also forbids impersonation without consent and use for medical advice.
+
 ---
 
 ### ComfyUI Video — Local Workflows and Hosted Partner Nodes
@@ -1628,6 +1671,7 @@ These tools require only FFmpeg or Python packages — no GPU, no API key.
 | **Pexels** | `PEXELS_API_KEY` | `pexels_image`, `pexels_video` | Free |
 | **Pixabay** | `PIXABAY_API_KEY` | `pixabay_image`, `pixabay_video` | Free |
 | **Piper** | — (install only) | `piper_tts` | Free |
+| **Supertonic 3** | — (install only) | `supertonic_tts` | Free |
 | **Azure AI Speech** | `AZURE_SPEECH_KEY` + `AZURE_SPEECH_REGION` | `azure_stt`, `azure_tts` | Free tier + paid |
 | **Google** | `GOOGLE_API_KEY` (or `GEMINI_API_KEY`) | `google_tts`, `google_imagen`, `google_music`, `gemini_omni_video`, `veo_video` | Free tier (TTS) + paid |
 | **ElevenLabs** | `ELEVENLABS_API_KEY` | `elevenlabs_tts`, `music_gen` | Free tier + paid |
@@ -1661,7 +1705,7 @@ How many providers cover each capability:
 |-----------|----------------|-----------------|--------------|
 | **Image Generation** | FLUX, Kling Official, Grok, Google Imagen, GPT Image 2, Recraft | Local Diffusion | Pexels, Pixabay (stock) |
 | **Video Generation** | Grok, Kling Official, fal.ai, Seedance via Volcengine Ark, Runway, Veo, Gemini Omni, Higgsfield, MiniMax, Pika H3 Flex, HeyGen, Tencent Hunyuan, ComfyUI Partner Nodes | WAN, Hunyuan, CogVideo, LTX, ComfyUI WAN, ComfyUI MiniMax H3 | Pexels, Pixabay (stock) |
-| **Text-to-Speech** | Azure AI Speech, ElevenLabs, fish.audio, Google TTS, Kling Official, OpenAI | Piper | Piper, Google free tier, ElevenLabs free tier, Azure free tier, fish.audio s2.1-pro-free |
+| **Text-to-Speech** | Azure AI Speech, ElevenLabs, fish.audio, Google TTS, Kling Official, OpenAI | Piper, Supertonic 3 | Piper, Supertonic 3, Google free tier, ElevenLabs free tier, Azure free tier, fish.audio s2.1-pro-free |
 | **Music Generation** | ElevenLabs, Suno, Google Lyria | — | ElevenLabs free tier |
 | **Post-Production** | — | FFmpeg (compose, stitch, trim, mix, enhance, grade) | All free |
 | **Analysis** | — | WhisperX, Scene Detect, Frame Sampler, CLIP/BLIP-2 | All free |
