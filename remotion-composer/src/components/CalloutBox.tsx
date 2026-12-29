@@ -201,6 +201,7 @@ export const CalloutBox: React.FC<CalloutBoxProps> = ({
                 fontSize,
                 color: textColor,
                 lineHeight: 1.6,
+                whiteSpace: "pre-line",
               }}
             >
               {text}
